@@ -3,19 +3,21 @@ project(maas LANGUAGES CXX)
 
 find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets LinguistTools)
 
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 qt_standard_project_setup()
 
 qt_add_executable(maas
     WIN32 MACOSX_BUNDLE
-    main.cpp
-    mainwindow.cpp
-    mainwindow.h
-    mainwindow.ui
+    src/main.cpp
+    src/mainwindow.cpp
+    src/mainwindow.h
+    src/mainwindow.ui
 )
 
 qt_add_translations(
     TARGETS maas
-    TS_FILES maas_en_US.ts
+    TS_FILES i18n/maas_en_US.ts
 )
 
 target_link_libraries(maas
